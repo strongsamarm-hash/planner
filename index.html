@@ -128,7 +128,7 @@ let db=JSON.parse(localStorage.getItem(KEY)||'{"events":[],"tasks":[],"projects"
 ['events','tasks','projects','meetings','notes','goals','finance','postits'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});if(!db.settings)db.settings={theme:'branco'};
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function save(){db.weeklyFocus=$('#weeklyFocus')?.value||db.weeklyFocus;localStorage.setItem(KEY,JSON.stringify(db));render()}
+function save(){db.weeklyFocus=$('#weeklyFocus')?.value||db.weeklyFocus;localStorage.setItem(KEY,JSON.stringify(db));render();if(typeof renderPostits==='function')renderPostits()}
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('#page-'+p).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#pageTitle').textContent=({inicio:'Visão geral',agenda:'Agenda',tarefas:'Tarefas',projetos:'Projetos',reunioes:'Reuniões',notas:'Caderno digital',metas:'Metas',financeiro:'Financeiro',relatorios:'Relatórios',configuracoes:'Configurações pessoais'})[p];if(p==='notas')resizePad();if(p==='configuracoes')renderSettings();if(p==='agenda')renderPostits()}
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 $('#today').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full'}).format(new Date());
