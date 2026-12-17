@@ -1,0 +1,17 @@
+{
+  "name": "Planner Digital 2027",
+  "short_name": "Planner 2027",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8faf9",
+  "theme_color": "#ffffff",
+  "description": "Planner integrado pessoal e profissional para 2027.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
