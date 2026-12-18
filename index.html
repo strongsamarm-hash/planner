@@ -257,24 +257,33 @@ function renderMeetingsTimeline(){
  const ordered=[...db.meetings].sort((a,b)=>(a.date||'9999-99-99').localeCompare(b.date||'9999-99-99')||(a.time||'99:99').localeCompare(b.time||'99:99'));
  if(!ordered.length){host.innerHTML='<div class="empty">As reuniões agendadas aparecerão aqui automaticamente.</div>';return}
  const groups={};ordered.forEach(m=>{const k=m.date||'sem-data';(groups[k]||(groups[k]=[])).push(m)});
- const card=(m,index)=>{
+ const scale=150, hourStart=7, hourEnd=19, rulerWidth=(hourEnd-hourStart)*scale;
+ const card=(m,lane)=>{
   const status=m.status||'scheduled';
-  const actions=`<div class="meeting-card-actions"><button type="button" class="meeting-cancel ${status==='cancelled'?'is-active':''}" aria-label="Cancelar reunião" title="Cancelar reunião" onclick="setMeetingStatus('${m.id}','cancelled')">✕</button><button type="button" class="meeting-complete ${status==='completed'?'is-active':''}" aria-label="Marcar reunião como realizada" title="Reunião realizada" onclick="setMeetingStatus('${m.id}','completed')">✓</button></div>`;
-  const mins=m.time?Number(m.time.slice(0,2))*60+Number(m.time.slice(3,5)):600;
-  const duration=Math.max(30,Number(m.duration)||60);
-  const scale=180;
-  const width=Math.max(180,duration/60*scale);
-  const left=Math.max(0,Math.min(1980,90+((mins-420)/60)*scale));
-  const top=14+index*190;
+  const actions='<div class="meeting-card-actions"><button type="button" class="meeting-cancel '+(status==='cancelled'?'is-active':'')+'" aria-label="Cancelar reunião" title="Cancelar reunião" onclick="setMeetingStatus(\''+m.id+'\',\'cancelled\')">✕</button><button type="button" class="meeting-complete '+(status==='completed'?'is-active':'')+'" aria-label="Marcar reunião como realizada" title="Reunião realizada" onclick="setMeetingStatus(\''+m.id+'\',\'completed\')">✓</button></div>';
+  const mins=m.time?Number(m.time.slice(0,2))*60+Number(m.time.slice(3,5)):hourStart*60;
+  const duration=Math.max(30,Math.min(240,Number(m.duration)||60));
+  const width=Math.max(138,Math.min(600,duration/60*scale));
+  const left=Math.max(0,Math.min(rulerWidth-width,scale/2+((mins-hourStart*60)/60)*scale));
+  const top=12+lane*124;
   const state=status==='cancelled'?'Cancelada':status==='completed'?'Realizada':'Agendada';
   const durationLabel=duration%60===0?(duration/60)+'h':duration+' min';
-  return '<article class="meeting-card" data-status="'+status+'" style="left:'+left+'px;top:'+top+'px;width:'+width+'px"><div class="meeting-card-head"><b>'+esc(m.title)+'</b>'+actions+'</div><small>'+esc(m.time||'Sem horário')+' · '+durationLabel+' · '+esc(m.participants||'Sem participantes')+'</small>'+(m.notes?'<div class="meeting-notes">'+esc(m.notes)+'</div>':'')+'<small class="meeting-state">'+state+'</small></article>';
+  return '<article class="meeting-card" data-status="'+status+'" style="left:'+left+'px;top:'+top+'px;width:'+width+'px"><div class="meeting-card-head"><b>'+esc(m.title)+'</b>'+actions+'</div><small>'+esc(m.time||'Sem horário')+' · '+durationLabel+' · '+esc(m.participants||'Sem participantes')+'</small>'+(m.notes?'<div class="meeting-notes">'+esc(m.notes)+'</div>':'')+'<span class="meeting-state">'+state+'</span></article>';
  };
  host.innerHTML=Object.entries(groups).map(([date,items])=>{
   const hours=Array.from({length:12},(_,i)=>String(i+7).padStart(2,'0')+'h');
   const timed=items.filter(m=>m.time),unscheduled=items.filter(m=>!m.time);
-  const maxHeight=Math.max(190,timed.length*190+24);
-  return '<div class="meeting-day"><div class="meeting-day-title">'+(date==='sem-data'?'Data não informada':fmtDate(date))+' <span class="smallmuted">· '+items.length+' reunião(ões)</span></div><div class="meeting-scroll"><div class="meeting-ruler">'+hours.map(h=>'<div class="meeting-hour">'+h+'</div>').join('')+'</div><div class="meeting-slots" style="height:'+maxHeight+'px">'+timed.map((m,i)=>card(m,i)).join('')+'</div></div>'+(unscheduled.length?'<div class="meeting-unscheduled"><b>Sem horário definido</b><div class="meeting-overflow">'+unscheduled.map((m,i)=>card(m,i)).join('')+'</div></div>':'')+'</div>';
+  const lanes=[];
+  const placed=timed.map(m=>{
+   const mins=Number(m.time.slice(0,2))*60+Number(m.time.slice(3,5));
+   const duration=Math.max(30,Math.min(240,Number(m.duration)||60));
+   let lane=lanes.findIndex(end=>end<=mins);
+   if(lane<0){lane=lanes.length;lanes.push(0)}
+   lanes[lane]=mins+duration;
+   return {m,lane};
+  });
+  const laneCount=Math.max(1,lanes.length),height=laneCount*124+12;
+  return '<div class="meeting-day"><div class="meeting-day-title">'+(date==='sem-data'?'Data não informada':fmtDate(date))+' <span class="smallmuted">· '+items.length+' reunião(ões)</span></div><div class="meeting-scroll"><div class="meeting-ruler" style="width:'+rulerWidth+'px;min-width:'+rulerWidth+'px">'+hours.map(h=>'<div class="meeting-hour">'+h+'</div>').join('')+'</div><div class="meeting-slots" style="height:'+height+'px;width:'+rulerWidth+'px;min-width:'+rulerWidth+'px">'+placed.map(x=>card(x.m,x.lane)).join('')+'</div></div>'+(unscheduled.length?'<div class="meeting-unscheduled"><b>Sem horário definido</b><div class="meeting-overflow">'+unscheduled.map(m=>card(m,0)).join('')+'</div></div>':'')+'</div>';
  }).join('');
 }
 function render(){
@@ -331,3 +340,4 @@ renderStickers();applyTheme();render();renderPostits();renderProfilePhoto();docu
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
+<style id="meeting-compact-v39">.meeting-ruler,.meeting-slots{width:1800px;min-width:1800px}.meeting-ruler{grid-template-columns:repeat(12,150px)}.meeting-slots{position:relative;display:block;padding-top:0}.meeting-card{min-width:138px;max-width:600px;min-height:0;height:112px;padding:9px 10px;border-radius:13px;gap:5px;box-shadow:0 2px 7px #30264a10}.meeting-card-head{align-items:center;gap:6px}.meeting-card-head b{font-size:14px;line-height:1.2}.meeting-card-actions{gap:4px}.meeting-card-actions button{width:26px;height:26px;min-width:26px;min-height:26px;font-size:16px;border-width:1.5px}.meeting-card small{font-size:10px;line-height:1.25}.meeting-notes{font-size:10px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meeting-state{font-size:9px!important;line-height:1.1!important;align-self:flex-start;padding:2px 6px!important}.meeting-overflow .meeting-card{position:relative;left:auto!important;top:auto!important;width:min(340px,100%)!important;height:auto;min-height:96px}.meeting-day{margin-bottom:18px}.meeting-day-title{margin-bottom:6px}.meeting-scroll{padding-bottom:8px}@media(max-width:700px){.meeting-ruler,.meeting-slots{width:1800px;min-width:1800px}.meeting-card{height:112px;padding:8px}.meeting-card-head b{font-size:13px}.meeting-card-actions button{width:25px;height:25px;min-width:25px;min-height:25px;font-size:15px}}</style>
