@@ -9,12 +9,12 @@
 <circle cx="500" cy="650" r="225" fill="#982783"/>
 </g>
 <g fill="#fff" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">
-<text x="500" y="225" font-size="19">O QUE VOCÊ</text><text x="500" y="252" font-size="21">AMA</text>
-<text x="250" y="440" font-size="17">EM QUE VOCÊ</text><text x="250" y="466" font-size="21">É BOM</text>
-<text x="750" y="440" font-size="17">O QUE O MUNDO</text><text x="750" y="466" font-size="21">PRECISA</text>
-<text x="500" y="785" font-size="18">PELO QUE PODEM</text><text x="500" y="812" font-size="21">LHE PAGAR</text>
-<text x="330" y="385" font-size="18">PAIXÃO</text><text x="670" y="385" font-size="18">MISSÃO</text>
-<text x="330" y="650" font-size="18">PROFISSÃO</text><text x="670" y="650" font-size="18">VOCAÇÃO</text>
+<text x="500" y="295" font-size="18">O QUE VOCÊ</text><text x="500" y="322" font-size="20">AMA</text>
+<text x="230" y="505" font-size="17">EM QUE VOCÊ</text><text x="230" y="532" font-size="20">É BOM</text>
+<text x="770" y="505" font-size="17">O QUE O MUNDO</text><text x="770" y="532" font-size="20">PRECISA</text>
+<text x="500" y="800" font-size="17">PELO QUE PODEM</text><text x="500" y="827" font-size="20">LHE PAGAR</text>
+<text x="390" y="470" font-size="18">PAIXÃO</text><text x="610" y="470" font-size="18">MISSÃO</text>
+<text x="390" y="690" font-size="18">PROFISSÃO</text><text x="610" y="690" font-size="18">VOCAÇÃO</text>
 </g>
 
 <text x="500" y="603" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#fff">Ikigai</text>
