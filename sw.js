@@ -1,5 +1,5 @@
-const CACHE = 'planner-2027-v2.1';
-const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'planner-2027-v2.2';
+const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './ikigai-model.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
