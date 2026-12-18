@@ -55,29 +55,29 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
 .profile-dialog{position:fixed;inset:0;background:#14211fcc;z-index:50;display:none;place-items:center;padding:18px}.profile-dialog.open{display:grid}.profile-panel{background:#fff;color:#202a2a;border-radius:18px;padding:22px;width:min(420px,100%);box-shadow:0 20px 60px #0004}.profile-preview{width:220px;height:220px;margin:16px auto;border-radius:50%;overflow:hidden;background:#e8f3f0;display:grid;place-items:center}.profile-preview img{width:100%;height:100%;object-fit:cover}.profile-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}.profile-panel input[type=range]{padding:0;accent-color:var(--accent)}
 .meeting-day{margin:16px 0 22px}.meeting-day:first-child{margin-top:4px}.meeting-day-title{font-weight:750;margin-bottom:10px}.meeting-scroll{overflow-x:auto;padding:4px 2px 12px}.meeting-ruler{display:grid;grid-template-columns:repeat(12,minmax(64px,1fr));min-width:768px;border-bottom:2px solid var(--accent);position:relative}.meeting-hour{text-align:center;color:var(--muted);font-size:11px;padding:8px 2px;position:relative}.meeting-hour:after{content:"";position:absolute;bottom:-6px;left:50%;height:10px;border-left:1px solid var(--accent)}.meeting-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding-top:14px;align-items:stretch;min-width:0}.meeting-slot{min-width:0}.meeting-card{box-sizing:border-box;background:var(--accent2);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:0;min-width:0;width:100%;overflow-wrap:normal;word-break:normal;display:flex;flex-direction:column;gap:8px}.meeting-card b{display:block;font-size:13px;line-height:1.35;overflow-wrap:anywhere;min-width:0}.meeting-card small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:0;overflow-wrap:anywhere}.meeting-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0}.meeting-card-head .pill{flex:0 0 auto;white-space:nowrap}.meeting-card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.meeting-card-actions button{font-size:11px;padding:7px 9px;min-height:34px;white-space:normal;line-height:1.2}.meeting-empty-slot{height:4px}.meeting-unscheduled{margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px}.meeting-overflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}.meeting-overflow .meeting-card{min-width:0;max-width:none}.meeting-notes{font-size:11px;color:var(--muted);margin-top:0;white-space:pre-wrap;overflow-wrap:anywhere}.meeting-ruler{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-width:0}.meeting-hour{font-size:10px;min-width:0}@media(max-width:700px){.meeting-slots,.meeting-overflow{grid-template-columns:1fr}.meeting-ruler{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:6px}.meeting-card-actions button{flex:1 1 130px}}</style>
 <style id="ikigai-palette-style">#ikigaiPenPalette button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px;transform:scale(1.04)}#ikigaiPenPalette button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}</style><style id="meeting-card-reference">
-.meeting-scroll{overflow-x:auto;padding:4px 2px 12px}
-.meeting-ruler{display:grid;grid-template-columns:repeat(12,minmax(72px,1fr));min-width:900px;border-bottom:2px solid var(--accent);position:relative}
+.meeting-scroll{overflow-x:auto;padding:4px 2px 14px;max-width:100%;-webkit-overflow-scrolling:touch}
+.meeting-ruler{display:grid;grid-template-columns:repeat(12,180px);width:2160px;min-width:2160px;border-bottom:2px solid var(--accent);position:relative}
 .meeting-hour{text-align:center;color:var(--muted);font-size:12px;padding:8px 2px;position:relative}
 .meeting-hour:after{content:"";position:absolute;bottom:-6px;left:50%;height:10px;border-left:1px solid var(--accent)}
-.meeting-slots{position:relative;display:block;min-width:900px;padding-top:14px}
-.meeting-card{position:absolute;box-sizing:border-box;top:14px;width:min(380px,calc(100% - 16px));min-height:0;min-width:0;padding:18px 20px;background:#f0edfb;border:1px solid #e4def5;border-radius:18px;box-shadow:0 2px 8px #30264a12;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
-.meeting-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-width:0}
-.meeting-card-head b{display:block;min-width:0;flex:1;font-size:23px;line-height:1.25;letter-spacing:-.02em;color:#29263a;overflow-wrap:anywhere}
-.meeting-card-actions{display:flex;gap:6px;flex:0 0 auto;margin:0}
-.meeting-card-actions button{width:42px;height:42px;min-width:42px;min-height:42px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:800;line-height:1;background:#fff;box-shadow:0 1px 3px #00000012}
-.meeting-card-actions .meeting-cancel{color:#d92727;border:3px solid #171717}
-.meeting-card-actions .meeting-complete{color:#079b4b;border:3px solid #171717}
-.meeting-card-actions button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.meeting-card small{display:block;color:#777487;font-size:17px;line-height:1.45;margin:0;overflow-wrap:anywhere}
-.meeting-notes{font-size:16px;color:#777487;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.meeting-state{font-size:12px!important;font-weight:700;color:var(--muted)!important}
+.meeting-slots{position:relative;display:block;width:2160px;min-width:2160px;padding-top:14px}
+.meeting-card{position:absolute;box-sizing:border-box;min-width:180px;max-width:720px;padding:13px 14px;background:#f0edfb;border:1px solid #e4def5;border-radius:16px;box-shadow:0 2px 8px #30264a12;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.meeting-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:7px;min-width:0}
+.meeting-card-head b{display:block;min-width:0;flex:1;font-size:17px;line-height:1.25;letter-spacing:-.02em;color:#29263a;overflow-wrap:anywhere}
+.meeting-card-actions{display:flex;gap:5px;flex:0 0 auto;margin:0}
+.meeting-card-actions button{width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:800;line-height:1;background:#fff;box-shadow:0 1px 3px #00000012}
+.meeting-card-actions .meeting-cancel{color:#d92727;border:2px solid #171717}
+.meeting-card-actions .meeting-complete{color:#079b4b;border:2px solid #171717}
+.meeting-card-actions button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.meeting-card small{display:block;color:#777487;font-size:12px;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.meeting-notes{font-size:12px;color:#777487;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.meeting-state{font-size:11px!important;font-weight:700;color:var(--muted)!important}
 .meeting-card[data-status="cancelled"]{border-left:5px solid #d9534f}
 .meeting-card[data-status="completed"]{border-left:5px solid #299b60}
 .meeting-card-actions button.is-active{background:#fff}
 .meeting-unscheduled{margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px}
-.meeting-overflow{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-.meeting-overflow .meeting-card{position:relative;top:auto;left:auto!important;transform:none!important;width:min(380px,100%)}
-@media(max-width:700px){.meeting-ruler,.meeting-slots{min-width:900px}.meeting-card{width:340px;padding:15px}.meeting-card-head b{font-size:20px}.meeting-card small{font-size:15px}.meeting-card-actions button{width:38px;height:38px;min-width:38px;min-height:38px;font-size:22px}}
+.meeting-overflow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.meeting-overflow .meeting-card{position:relative;top:auto!important;left:auto!important;width:min(340px,100%)!important;min-width:0;max-width:100%}
+@media(max-width:700px){.meeting-ruler,.meeting-slots{width:2160px;min-width:2160px}.meeting-card{padding:11px}.meeting-card-head b{font-size:15px}.meeting-card-actions button{width:31px;height:31px;min-width:31px;min-height:31px;font-size:19px}}
 </style>
 </head>
 <body>
@@ -130,7 +130,7 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
   <div class="card"><h2>Projetos e iniciativas</h2><form id="projectForm"><div class="formrow"><input name="title" placeholder="Nome do projeto" required><select name="status"><option>Planejamento</option><option>Em andamento</option><option>Em espera</option><option>Concluído</option></select></div><div class="formrow"><input name="due" type="date" min="2027-01-01" max="2027-12-31"><input name="owner" placeholder="Responsável"></div><textarea name="description" placeholder="Objetivo, escopo e próximas etapas" style="min-height:90px"></textarea><br><br><button class="primary">Criar projeto</button></form></div><div class="card" style="margin-top:16px"><h2>Portfólio de projetos</h2><div id="projectsList"></div></div>
  </section>
  <section class="page" id="page-reunioes">
-  <div class="card"><h2>Registro de reunião</h2><form id="meetingForm"><div class="formrow"><input name="title" placeholder="Título da reunião" required><input name="date" type="date" min="2027-01-01" max="2027-12-31" required></div><div class="formrow"><input name="time" type="time" aria-label="Horário da reunião"><input name="participants" placeholder="Participantes"></div><textarea name="notes" placeholder="Pauta, decisões, responsáveis e prazos"></textarea><br><br><button class="primary">Salvar registro</button></form></div><div class="card" style="margin-top:16px"><div class="sectionhead"><h2>Histórico de reuniões · Linha do tempo</h2><span class="pill">Cronológico</span></div><div id="meetingsTimeline"></div><div id="meetingsList" style="margin-top:18px;border-top:1px solid var(--line);padding-top:10px"></div></div>
+  <div class="card"><h2>Registro de reunião</h2><form id="meetingForm"><div class="formrow"><input name="title" placeholder="Título da reunião" required><input name="date" type="date" min="2027-01-01" max="2027-12-31" required></div><div class="formrow" style="grid-template-columns:1fr 1fr 1fr"><input name="time" type="time" aria-label="Horário da reunião"><select name="duration" aria-label="Duração da reunião"><option value="30">30 minutos</option><option value="60" selected>1 hora</option><option value="90">1 hora e 30 minutos</option><option value="120">2 horas</option><option value="180">3 horas</option><option value="240">4 horas</option></select><input name="participants" placeholder="Participantes"></div><textarea name="notes" placeholder="Pauta, decisões, responsáveis e prazos"></textarea><br><br><button class="primary">Salvar registro</button></form></div><div class="card" style="margin-top:16px"><div class="sectionhead"><h2>Histórico de reuniões · Linha do tempo</h2><span class="pill">Cronológico</span></div><div id="meetingsTimeline"></div><div id="meetingsList" style="margin-top:18px;border-top:1px solid var(--line);padding-top:10px"></div></div>
  </section>
  <section class="page" id="page-notas">
   <div class="notebook-workspace">
@@ -205,7 +205,7 @@ function bindForm(id,type,mapper){$('#'+id).addEventListener('submit',e=>{e.prev
 bindForm('eventForm','events',v=>v);
 bindForm('taskForm','tasks',v=>({...v,done:false}));
 bindForm('projectForm','projects',v=>v);
-bindForm('meetingForm','meetings',v=>v);
+bindForm('meetingForm','meetings',v=>({...v,duration:Number(v.duration)||60,status:'scheduled'}));
 bindForm('goalForm','goals',v=>v);
 bindForm('financeForm','finance',v=>({...v,amount:Number(v.amount)}));
 const STICKERS=['📌','⭐','✨','💡','🎯','🏆','📚','🖊️','📅','⏰','☕','💼','🤝','✅','⚠️','❤️','🌿','🌸','🌞','🎉','🏠','✈️','💰','📈','🧠','🔔','🎁','📝','🔥','💪'];
@@ -257,21 +257,24 @@ function renderMeetingsTimeline(){
  const ordered=[...db.meetings].sort((a,b)=>(a.date||'9999-99-99').localeCompare(b.date||'9999-99-99')||(a.time||'99:99').localeCompare(b.time||'99:99'));
  if(!ordered.length){host.innerHTML='<div class="empty">As reuniões agendadas aparecerão aqui automaticamente.</div>';return}
  const groups={};ordered.forEach(m=>{const k=m.date||'sem-data';(groups[k]||(groups[k]=[])).push(m)});
- const card=(m,index,total)=>{
+ const card=(m,index)=>{
   const status=m.status||'scheduled';
-  const actions='<div class="meeting-card-actions"><button type="button" class="meeting-cancel '+(status==='cancelled'?'is-active':'')+'" aria-label="Cancelar reunião" title="Cancelar reunião" onclick="setMeetingStatus(\''+m.id+'\',\'cancelled\')">✕</button><button type="button" class="meeting-complete '+(status==='completed'?'is-active':'')+'" aria-label="Marcar reunião como realizada" title="Reunião realizada" onclick="setMeetingStatus(\''+m.id+'\',\'completed\')">✓</button></div>';
+  const actions=`<div class="meeting-card-actions"><button type="button" class="meeting-cancel ${status==='cancelled'?'is-active':''}" aria-label="Cancelar reunião" title="Cancelar reunião" onclick="setMeetingStatus('${m.id}','cancelled')">✕</button><button type="button" class="meeting-complete ${status==='completed'?'is-active':''}" aria-label="Marcar reunião como realizada" title="Reunião realizada" onclick="setMeetingStatus('${m.id}','completed')">✓</button></div>`;
   const mins=m.time?Number(m.time.slice(0,2))*60+Number(m.time.slice(3,5)):600;
-  const pct=Math.max(0,Math.min(100,(mins-420)/660*100));
-  const left='clamp(190px, '+pct+'%, calc(100% - 190px))';
+  const duration=Math.max(30,Number(m.duration)||60);
+  const scale=180;
+  const width=Math.max(180,duration/60*scale);
+  const left=Math.max(0,Math.min(1980,90+((mins-420)/60)*scale));
   const top=14+index*190;
   const state=status==='cancelled'?'Cancelada':status==='completed'?'Realizada':'Agendada';
-  return '<article class="meeting-card" data-status="'+status+'" style="left:'+left+';top:'+top+'px"><div class="meeting-card-head"><b>'+esc(m.title)+'</b>'+actions+'</div><small>'+esc(m.time||'Sem horário')+' · '+esc(m.participants||'Sem participantes')+'</small>'+(m.notes?'<div class="meeting-notes">'+esc(m.notes)+'</div>':'')+(status!=='scheduled'?'<small class="meeting-state">'+state+'</small>':'')+'</article>';
+  const durationLabel=duration%60===0?(duration/60)+'h':duration+' min';
+  return '<article class="meeting-card" data-status="'+status+'" style="left:'+left+'px;top:'+top+'px;width:'+width+'px"><div class="meeting-card-head"><b>'+esc(m.title)+'</b>'+actions+'</div><small>'+esc(m.time||'Sem horário')+' · '+durationLabel+' · '+esc(m.participants||'Sem participantes')+'</small>'+(m.notes?'<div class="meeting-notes">'+esc(m.notes)+'</div>':'')+'<small class="meeting-state">'+state+'</small></article>';
  };
  host.innerHTML=Object.entries(groups).map(([date,items])=>{
   const hours=Array.from({length:12},(_,i)=>String(i+7).padStart(2,'0')+'h');
   const timed=items.filter(m=>m.time),unscheduled=items.filter(m=>!m.time);
-  const maxHeight=Math.max(190,timed.length*190+20);
-  return '<div class="meeting-day"><div class="meeting-day-title">'+(date==='sem-data'?'Data não informada':fmtDate(date))+' <span class="smallmuted">· '+items.length+' reunião(ões)</span></div><div class="meeting-scroll"><div class="meeting-ruler">'+hours.map(h=>'<div class="meeting-hour">'+h+'</div>').join('')+'</div><div class="meeting-slots" style="height:'+maxHeight+'px">'+timed.map((m,i)=>card(m,i,timed.length)).join('')+'</div></div>'+(unscheduled.length?'<div class="meeting-unscheduled"><b>Sem horário definido</b><div class="meeting-overflow">'+unscheduled.map((m,i)=>card(m,i,unscheduled.length)).join('')+'</div></div>':'')+'</div>';
+  const maxHeight=Math.max(190,timed.length*190+24);
+  return '<div class="meeting-day"><div class="meeting-day-title">'+(date==='sem-data'?'Data não informada':fmtDate(date))+' <span class="smallmuted">· '+items.length+' reunião(ões)</span></div><div class="meeting-scroll"><div class="meeting-ruler">'+hours.map(h=>'<div class="meeting-hour">'+h+'</div>').join('')+'</div><div class="meeting-slots" style="height:'+maxHeight+'px">'+timed.map((m,i)=>card(m,i)).join('')+'</div></div>'+(unscheduled.length?'<div class="meeting-unscheduled"><b>Sem horário definido</b><div class="meeting-overflow">'+unscheduled.map((m,i)=>card(m,i)).join('')+'</div></div>':'')+'</div>';
  }).join('');
 }
 function render(){
