@@ -78,6 +78,11 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
 .meeting-overflow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .meeting-overflow .meeting-card{position:relative;top:auto!important;left:auto!important;width:min(340px,100%)!important;min-width:0;max-width:100%}
 @media(max-width:700px){.meeting-ruler,.meeting-slots{width:2160px;min-width:2160px}.meeting-card{padding:11px}.meeting-card-head b{font-size:15px}.meeting-card-actions button{width:31px;height:31px;min-width:31px;min-height:31px;font-size:19px}}
+
+/* Cores suaves por situação da reunião — preserva dimensões e posicionamento dos cartões. */
+.meeting-card[data-status="scheduled"],.meeting-card:not([data-status]){background:rgba(240,237,251,.88);border-color:rgba(112,102,168,.16);border-left:4px solid rgba(112,102,168,.55)}
+.meeting-card[data-status="cancelled"]{background:rgba(217,83,79,.10);border-color:rgba(217,83,79,.22);border-left:4px solid rgba(201,65,61,.78)}
+.meeting-card[data-status="completed"]{background:rgba(41,155,96,.11);border-color:rgba(41,155,96,.24);border-left:4px solid rgba(35,145,87,.8)}
 </style>
 </head>
 <body>
