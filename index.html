@@ -259,7 +259,7 @@ function renderMeetingsTimeline(){
  const groups={};ordered.forEach(m=>{const k=m.date||'sem-data';(groups[k]||(groups[k]=[])).push(m)});
  const card=(m,index)=>{
   const status=m.status||'scheduled';
-  const actions='<div class="meeting-card-actions"><button type="button" class="meeting-cancel '+(status==='cancelled'?'is-active':'')+'" aria-label="Cancelar reunião" title="Cancelar reunião" onclick="setMeetingStatus(\\''+m.id+'\\',\\'cancelled\\')">✕</button><button type="button" class="meeting-complete '+(status==='completed'?'is-active':'')+'" aria-label="Marcar reunião como realizada" title="Reunião realizada" onclick="setMeetingStatus(\\''+m.id+'\\',\\'completed\\')">✓</button></div>';
+  const actions=`<div class="meeting-card-actions"><button type="button" class="meeting-cancel ${status==='cancelled'?'is-active':''}" aria-label="Cancelar reunião" title="Cancelar reunião" onclick="setMeetingStatus('${m.id}','cancelled')">✕</button><button type="button" class="meeting-complete ${status==='completed'?'is-active':''}" aria-label="Marcar reunião como realizada" title="Reunião realizada" onclick="setMeetingStatus('${m.id}','completed')">✓</button></div>`;
   const mins=m.time?Number(m.time.slice(0,2))*60+Number(m.time.slice(3,5)):600;
   const duration=Math.max(30,Number(m.duration)||60);
   const scale=180;
