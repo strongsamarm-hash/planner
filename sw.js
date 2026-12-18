@@ -1,4 +1,4 @@
-const CACHE = 'planner-2027-v3.6';
+const CACHE = 'planner-2027-v3.7';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './ikigai-model.svg'];
 
 self.addEventListener('install', event => {
