@@ -264,7 +264,7 @@ function renderMeetingsTimeline(){
   const mins=m.time?Number(m.time.slice(0,2))*60+Number(m.time.slice(3,5)):hourStart*60;
   const duration=Math.max(30,Math.min(240,Number(m.duration)||60));
   const width=Math.max(138,Math.min(600,duration/60*scale));
-  const left=Math.max(0,Math.min(rulerWidth-width,((mins-hourStart*60)/60)*scale));
+  const left=Math.max(0,Math.min(rulerWidth-width,scale/2+((mins-hourStart*60)/60)*scale));
   const top=12+lane*124;
   const state=status==='cancelled'?'Cancelada':status==='completed'?'Realizada':'Agendada';
   const durationLabel=duration%60===0?(duration/60)+'h':duration+' min';
