@@ -85,6 +85,32 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
 .meeting-card[data-status="completed"]{background:rgba(41,155,96,.11);border-color:rgba(41,155,96,.24);border-left:4px solid rgba(35,145,87,.8)}
 </style>
 <style id="radar-title-style">.page-title-wrap{display:flex;align-items:center;gap:10px;min-height:62px}.page-title-wrap h1{margin:5px 0 0}#radarTitleIcon{display:none;width:clamp(42px,5vw,58px);height:clamp(42px,5vw,58px);object-fit:contain;opacity:.58;flex:none;filter:saturate(1.08)}.page-title-wrap.radar-active #radarTitleIcon{display:block}@media(max-width:700px){.page-title-wrap{min-height:48px;gap:7px}#radarTitleIcon{width:42px;height:42px}}</style>
+
+<style id="planner-cover-style">
+.planner-cover{position:relative;isolation:isolate;overflow:hidden;min-height:390px;margin:20px 0 18px;border-radius:22px;background:linear-gradient(118deg,#fdfefd 0%,#f2f7f5 54%,#e5efeb 100%);border:1px solid #dce8e3;box-shadow:0 16px 42px #203c3510;display:flex;align-items:center;padding:clamp(28px,5vw,64px);color:#193b36}
+.planner-cover:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.32;background-image:linear-gradient(#8aa69c18 1px,transparent 1px),linear-gradient(90deg,#8aa69c18 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,#000,transparent 82%)}
+.cover-copy{position:relative;z-index:2;width:58%;max-width:620px}
+.cover-kicker{display:flex;align-items:center;gap:9px;color:#668079;font-size:10px;letter-spacing:.19em;font-weight:800}
+.cover-kicker span{width:22px;height:2px;background:#267c70}
+.cover-year{font-size:clamp(58px,9vw,112px);line-height:.92;letter-spacing:-.09em;font-weight:800;color:#1d5148;margin:26px 0 2px}
+.cover-year span{color:#8aa99f}
+.cover-copy h2{font-size:clamp(26px,4vw,42px);letter-spacing:.25em;font-weight:500;margin:0;color:#24423c}
+.cover-rule{width:74px;height:3px;background:#267c70;margin:19px 0 14px;border-radius:4px}
+.cover-motto{font-size:clamp(16px,2vw,21px);font-weight:650;letter-spacing:.01em;margin:0;color:#315c53}
+.cover-note{font-size:13px;color:#718780;margin:8px 0 0;max-width:350px}
+.cover-bottom{display:flex;gap:22px;margin-top:42px;color:#82958f;font-size:9px;letter-spacing:.16em;font-weight:750}
+.cover-art{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(39%,390px);aspect-ratio:1;display:grid;place-items:center}
+.cover-orbit{position:absolute;border:1px solid #6f9c8d;border-radius:50%;transform:rotate(-28deg)}
+.orbit-one{width:94%;height:56%}.orbit-two{width:76%;height:76%;border-color:#8fb2a5}.orbit-three{width:54%;height:54%;border-color:#b4cfc4}
+.cover-core{width:31%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5d9c8c,#1e6558 68%,#17473f);box-shadow:0 12px 34px #245c4b30;display:grid;place-items:center;color:#fff;font-size:clamp(22px,3vw,36px);font-weight:300;letter-spacing:-.06em}
+.cover-star{position:absolute;width:10px;height:10px;border-radius:50%;background:#a5c7b8;box-shadow:0 0 0 7px #a5c7b822,0 0 25px #79a99788}
+.star-one{top:17%;right:23%}.star-two{bottom:18%;left:18%;width:7px;height:7px}
+.cover-vertical{position:absolute;height:110%;width:1px;background:linear-gradient(transparent,#8ba99d,transparent);transform:rotate(45deg);opacity:.6}
+.cover-index{position:absolute;right:24px;bottom:20px;color:#789087;font-size:9px;letter-spacing:.16em;font-weight:750}
+.cover-index span{color:#267c70;margin-left:8px}
+@media(max-width:700px){.planner-cover{min-height:310px;padding:26px 22px}.cover-copy{width:76%}.cover-art{right:-14%;width:53%;opacity:.52}.cover-bottom{margin-top:28px;gap:12px;font-size:8px}.cover-index{font-size:7px;right:14px;bottom:12px}}
+@media(prefers-reduced-motion:no-preference){.cover-orbit{animation:cover-drift 18s ease-in-out infinite alternate}@keyframes cover-drift{from{transform:rotate(-28deg) scale(.98)}to{transform:rotate(-18deg) scale(1.02)}}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -118,6 +144,23 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
    <div class="card metric"><div class="label">Projetos ativos</div><div class="value" id="mProjects">0</div><div class="hint">Em acompanhamento</div></div>
    <div class="card metric"><div class="label">Metas</div><div class="value" id="mGoals">0</div><div class="hint">Objetivos cadastrados</div></div>
   </div>
+  <section class="planner-cover" aria-label="Capa inicial do Planner 2027">
+   <div class="cover-copy">
+    <div class="cover-kicker"><span></span> PLANEJAMENTO • PROPÓSITO • EVOLUÇÃO</div>
+    <div class="cover-year">20<span>27</span></div>
+    <h2>PLANNER</h2>
+    <div class="cover-rule"></div>
+    <p class="cover-motto">Organize. Realize. Evolua.</p>
+    <p class="cover-note">Um novo ciclo para transformar intenção em conquista.</p>
+    <div class="cover-bottom"><span>EDIÇÃO ANUAL</span><span>01 — 12 / 2027</span></div>
+   </div>
+   <div class="cover-art" aria-hidden="true">
+    <div class="cover-orbit orbit-one"></div><div class="cover-orbit orbit-two"></div><div class="cover-orbit orbit-three"></div>
+    <div class="cover-core"><span>27</span></div><div class="cover-star star-one"></div><div class="cover-star star-two"></div>
+    <div class="cover-vertical"></div>
+   </div>
+   <div class="cover-index">A SUA PRÓXIMA CONQUISTA COMEÇA AQUI <span>✦</span></div>
+  </section>
   <div class="content">
    <div class="card"><div class="sectionhead"><h2>Prioridades</h2><button class="secondary" onclick="showPage('tarefas')">Abrir Meu Radar</button></div><div id="dashTasks"></div></div>
    <div class="card"><div class="sectionhead"><h2>Próximos compromissos</h2><button class="secondary" onclick="showPage('agenda')">Abrir agenda</button></div><div id="dashEvents"></div></div>
