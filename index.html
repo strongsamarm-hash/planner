@@ -326,7 +326,7 @@ function render(){
  renderMeetingsTimeline();
  $('#meetingsList').innerHTML='';
  $('#notesList').innerHTML=[...db.notes].reverse().map(x=>row(x.title,x.text,delBtn('notes',x.id))).join('')||'<div class="empty">Nenhuma anotação salva.</div>';
- $('#goalsList').innerHTML=db.goals.map(x=>{const meta=goalCategoryMeta(x.area);return `<div class="goal-card" style="--goal-color:${meta.color};--goal-bg:${meta.bg}"><div class="goal-icon" aria-hidden="true">${meta.icon}</div><div class="goal-content"><div class="goal-title-row"><b>${esc(x.title)}</b><span class="goal-category">${meta.icon} ${esc(x.area||'Sem categoria')}</span></div><small class="goal-due">${x.due?fmtDate(x.due):'Sem prazo'}</small><div class="goal-progress"><span style="width:${Math.min(100,Math.max(0,Number(x.progress)||0))}%"></span></div><small>${esc(x.progress??0)}% concluído</small></div><div class="goal-actions">${delBtn('goals',x.id)}</div></div>`}).join('')||'<div class="empty">Defina suas metas para 2027.</div>';
+ $('#goalsList').innerHTML=renderGoalsGrouped();
  let inc=db.finance.filter(x=>x.kind==='income').reduce((s,x)=>s+x.amount,0),out=db.finance.filter(x=>x.kind==='expense').reduce((s,x)=>s+x.amount,0);
  $('#incomeTotal').textContent=money(inc);$('#expenseTotal').textContent=money(out);$('#balanceTotal').textContent=money(inc-out);$('#entryCount').textContent=db.finance.length;
  $('#financeList').innerHTML=[...db.finance].reverse().map(x=>row(x.description,`${fmtDate(x.date)} · ${x.kind==='income'?'Receita':'Despesa'}`,`<b>${money(x.amount)}</b> ${delBtn('finance',x.id)}`)).join('')||'<div class="empty">Nenhuma movimentação registrada.</div>';
@@ -341,6 +341,19 @@ const GOAL_CATEGORY_META={
  'Aprendizado':{icon:'📚',color:'#7653a6',bg:'#f2edfb'}
 };
 function goalCategoryMeta(area){return GOAL_CATEGORY_META[area]||{icon:'◎',color:'#64748b',bg:'#f1f5f9'}}
+function renderGoalsGrouped(){
+ const order=['Profissional','Pessoal','Saúde e bem-estar','Financeiro','Aprendizado'];
+ return '<div class="goal-category-grid">'+order.map(area=>{
+  const meta=goalCategoryMeta(area),items=db.goals.filter(x=>(x.area||'')===area);
+  return `<section class="goal-category-group" style="--goal-color:${meta.color};--goal-bg:${meta.bg}">
+   <header class="goal-group-head"><div class="goal-group-icon" aria-hidden="true">${meta.icon}</div><div class="goal-group-label"><h3>${area}</h3><small>${items.length} ${items.length===1?'meta':'metas'}</small></div></header>
+   <div class="goal-group-list">${items.length?items.map(x=>{
+    const progress=Math.min(100,Math.max(0,Number(x.progress)||0));
+    return `<article class="goal-entry"><div class="goal-entry-top"><div class="goal-entry-name"><b>${esc(x.title)}</b><small>${x.due?'Prazo: '+fmtDate(x.due):'Sem prazo definido'}</small></div><div class="goal-entry-actions">${delBtn('goals',x.id)}</div></div><div class="goal-entry-progress"><span style="width:${progress}%"></span></div><small class="goal-entry-percent">${esc(x.progress??0)}% concluído</small></article>`
+   }).join(''):'<div class="goal-category-empty">Nenhuma meta cadastrada nesta categoria.</div>'}</div>
+  </section>`;
+ }).join('')+'</div>';
+}
 function toggleTask(id,v){let t=db.tasks.find(x=>x.id===id);if(t)t.done=v;save()}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='planner-2027-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.events||!x.tasks)throw 0;db=x;save();alert('Backup restaurado.')}catch{alert('Arquivo de backup inválido.')}};r.readAsText(f)}
@@ -389,6 +402,21 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 .team-indicators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}.team-indicator{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0;cursor:pointer}.team-indicator input{width:19px;height:19px;flex:none;accent-color:var(--accent)}
 @media(max-width:700px){.team-member-grid{grid-template-columns:1fr}.team-indicators{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){#teamMemberForm{grid-template-columns:1fr!important}.team-roster-row{gap:7px}.team-indicators{grid-template-columns:1fr 1fr}.team-indicator{font-size:12px}}
+</style>
+<style id="goal-category-groups-v1">
+.goal-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.goal-category-group{min-width:0;border:1px solid var(--line);border-top:4px solid var(--goal-color);border-radius:15px;padding:15px;background:linear-gradient(180deg,var(--goal-bg) 0,rgba(255,255,255,.96) 115px)}
+.goal-group-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.goal-group-icon{width:48px;height:48px;border-radius:14px;background:var(--goal-bg);color:var(--goal-color);display:grid;place-items:center;font-size:25px;font-weight:750;flex:none}
+.goal-group-label{min-width:0}.goal-group-label h3{font-size:16px;margin:0;color:var(--ink)}.goal-group-label small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.goal-group-list{display:grid;gap:0}
+.goal-entry{padding:13px 0;border-bottom:1px solid var(--line);min-width:0}.goal-entry:last-child{border-bottom:0;padding-bottom:2px}
+.goal-entry-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.goal-entry-name{min-width:0;flex:1}.goal-entry-name b{display:block;font-size:14px;overflow-wrap:anywhere}.goal-entry-name small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.goal-entry-actions .danger{padding:6px 9px;font-size:11px}
+.goal-entry-progress{height:7px;background:#edf1ef;border-radius:20px;overflow:hidden;margin-top:10px}.goal-entry-progress span{display:block;height:100%;background:var(--goal-color);border-radius:20px}
+.goal-entry-percent{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.goal-category-empty{padding:17px 2px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.goal-category-grid{grid-template-columns:1fr}}
 </style>
 </body></html>
 <style id="meeting-compact-v39">.meeting-ruler,.meeting-slots{width:1800px;min-width:1800px}.meeting-ruler{grid-template-columns:repeat(12,150px)}.meeting-slots{position:relative;display:block;padding-top:0}.meeting-card{min-width:138px;max-width:600px;min-height:0;height:112px;padding:9px 10px;border-radius:13px;gap:5px;box-shadow:0 2px 7px #30264a10}.meeting-card-head{align-items:center;gap:6px}.meeting-card-head b{font-size:14px;line-height:1.2}.meeting-card-actions{gap:4px}.meeting-card-actions button{width:26px;height:26px;min-width:26px;min-height:26px;font-size:16px;border-width:1.5px}.meeting-card small{font-size:10px;line-height:1.25}.meeting-notes{font-size:10px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meeting-state{font-size:9px!important;line-height:1.1!important;align-self:flex-start;padding:2px 6px!important}.meeting-overflow .meeting-card{position:relative;left:auto!important;top:auto!important;width:min(340px,100%)!important;height:auto;min-height:96px}.meeting-day{margin-bottom:18px}.meeting-day-title{margin-bottom:6px}.meeting-scroll{padding-bottom:8px}@media(max-width:700px){.meeting-ruler,.meeting-slots{width:1800px;min-width:1800px}.meeting-card{height:112px;padding:8px}.meeting-card-head b{font-size:13px}.meeting-card-actions button{width:25px;height:25px;min-width:25px;min-height:25px;font-size:15px}}/* Metas: identidade visual automática por categoria, sem alterar registros existentes. */
