@@ -111,6 +111,13 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
 @media(max-width:700px){.planner-cover{min-height:310px;padding:26px 22px}.cover-copy{width:76%}.cover-art{right:-14%;width:53%;opacity:.52}.cover-bottom{margin-top:28px;gap:12px;font-size:8px}.cover-index{font-size:7px;right:14px;bottom:12px}}
 @media(prefers-reduced-motion:no-preference){.cover-orbit{animation:cover-drift 18s ease-in-out infinite alternate}@keyframes cover-drift{from{transform:rotate(-28deg) scale(.98)}to{transform:rotate(-18deg) scale(1.02)}}}
 </style>
+<style id="devteam-feature-v1">
+.devteam-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.devteam-kpi{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}.devteam-kpi strong{display:block;font-size:24px;color:var(--accent)}.devteam-kpi span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.devteam-legend{display:flex;gap:13px;flex-wrap:wrap;padding:12px 0}.devteam-legend span{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}.devteam-swatch{width:17px;height:15px;border:1px solid #263238;border-radius:3px;display:inline-block}
+.devteam-table-wrap{overflow:auto;max-width:100%}.devteam-table{border-collapse:separate;border-spacing:0;min-width:1300px;width:100%;font-size:12px}.devteam-table th,.devteam-table td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px;text-align:center;background:#fff}.devteam-table thead th{position:sticky;top:0;z-index:3;background:var(--accent2);min-width:125px;height:76px;text-align:left;vertical-align:top}.devteam-table thead th:first-child{left:0;z-index:5;min-width:205px}.devteam-table tbody th{position:sticky;left:0;z-index:2;min-width:205px;background:#f7faf9;text-align:left}.devteam-employee{display:flex;align-items:center;gap:8px;min-width:180px}.devteam-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--accent2);display:grid;place-items:center;color:var(--accent);font-weight:800;flex:none}.devteam-employee-name{min-width:0;flex:1}.devteam-employee-name input{padding:6px;font-size:12px;min-width:100px}.devteam-employee-name small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.devteam-months{display:grid;grid-template-columns:repeat(4,minmax(25px,1fr));gap:2px;background:#273532;padding:2px;min-width:112px}.devteam-month{height:29px;border:0;border-radius:0;padding:0;font-size:10px;color:#17201e;min-width:0}.devteam-month:focus-visible{outline:2px solid #111;outline-offset:-2px}.devteam-target{display:block;color:var(--muted);font-size:10px;margin-top:4px}.devteam-row-actions{display:flex;gap:4px;margin-top:4px}.devteam-row-actions button{font-size:10px;padding:4px 6px}.devteam-add-photo{font-size:10px;color:var(--accent);cursor:pointer}.devteam-empty{padding:22px;text-align:center;color:var(--muted)}
+@media(max-width:700px){.devteam-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.devteam-table{min-width:1180px}.devteam-table thead th:first-child,.devteam-table tbody th{min-width:180px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -120,6 +127,7 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
  <nav id="nav">
   <button class="active" data-page="inicio">⌂ <span>Visão geral</span></button>
   <button data-page="agenda">▦ <span>Agenda</span></button>
+  <button data-page="meutime">♧ <span>Meu Time</span></button>
   <button data-page="acompanhamento">◉ <span>Acompanhamento do time</span></button>
   <button data-page="tarefas"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><path d="M12 12 19 5M16.5 5H19v2.5"/></svg><span>Meu Radar</span></button>
   <button data-page="projetos">◇ <span>Projetos</span></button>
@@ -178,6 +186,27 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
  </section>
  <section class="page" id="page-projetos">
   <div class="card"><h2>Projetos e iniciativas</h2><form id="projectForm"><div class="formrow"><input name="title" placeholder="Nome do projeto" required><select name="status"><option>Planejamento</option><option>Em andamento</option><option>Em espera</option><option>Concluído</option></select></div><div class="formrow"><input name="due" type="date" min="2027-01-01" max="2027-12-31"><input name="owner" placeholder="Responsável"></div><textarea name="description" placeholder="Objetivo, escopo e próximas etapas" style="min-height:90px"></textarea><br><br><button class="primary">Criar projeto</button></form></div><div class="card" style="margin-top:16px"><h2>Portfólio de projetos</h2><div id="projectsList"></div></div>
+ </section>
+ <section class="page" id="page-meutime">
+  <div class="card">
+   <div class="sectionhead"><div><h2>Meu Time · Plano de desenvolvimento</h2><div class="smallmuted">Acompanhamento anual individual, indicadores e evolução mensal.</div></div><span class="pill" id="devTeamYear">2027</span></div>
+   <div class="toolbar">
+    <button class="primary" type="button" onclick="devTeamAddEmployee()">＋ Adicionar funcionário</button>
+    <button class="secondary" type="button" onclick="devTeamAddCategory()">＋ Adicionar indicador</button>
+    <button class="secondary" type="button" onclick="devTeamPoster()">▧ Gerar imagem gerencial</button>
+    <button class="secondary" type="button" onclick="devTeamExport()">Exportar dados da equipe</button>
+    <button class="secondary" type="button" onclick="document.getElementById('devTeamImportFile').click()">Importar dados</button>
+    <button class="secondary" type="button" onclick="devTeamConfigureYear()">⚙ Ano</button>
+    <input id="devTeamSearch" type="search" placeholder="Buscar funcionário..." oninput="renderDevelopmentTeam()" style="max-width:230px">
+    <input id="devTeamImportFile" type="file" accept="application/json" hidden onchange="devTeamImport(event)">
+   </div>
+   <div class="devteam-kpis" id="devTeamKpis"></div>
+   <div class="devteam-legend">
+    <span><i class="devteam-swatch status-green"></i>Atendeu</span><span><i class="devteam-swatch status-red"></i>Não atendeu</span><span><i class="devteam-swatch status-yellow"></i>Parcial</span><span><i class="devteam-swatch status-blue"></i>Férias</span><span><i class="devteam-swatch status-purple"></i>Restrito</span><span><i class="devteam-swatch status-empty"></i>Sem registro</span>
+   </div>
+   <div class="smallmuted">Toque em cada mês para alternar o status. O salvamento é automático neste dispositivo.</div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="devteam-table-wrap"><table class="devteam-table" id="devTeamMatrix"></table></div></div>
  </section>
  <section class="page" id="page-acompanhamento">
   <div class="card"><div class="sectionhead"><div><h2>Acompanhamento do time</h2><div class="smallmuted">Controle mensal dos indicadores da equipe.</div></div><span class="pill">2027</span></div><div class="toolbar" style="align-items:center"><label style="font-size:13px;font-weight:650">Mês de referência <select id="teamMonthSelect" aria-label="Mês de referência" style="margin-top:5px;min-width:190px" onchange="renderTeamMonth()"></select></label><button class="primary" type="button" onclick="generateTeamMonth()">＋ Gerar página do mês</button></div><div class="smallmuted">Cada mês é salvo separadamente. Os indicadores podem ser atualizados a qualquer momento.</div></div>
@@ -248,7 +277,7 @@ if(!db.ikigai)db.ikigai={love:'',good:'',need:'',paid:'',passion:'',mission:'',p
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function save(){db.weeklyFocus=$('#weeklyFocus')?.value||db.weeklyFocus;localStorage.setItem(KEY,JSON.stringify(db));render();if(typeof renderPostits==='function')renderPostits()}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('#page-'+p).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#pageTitleWrap').classList.toggle('radar-active',p==='tarefas');$('#pageTitle').textContent=({inicio:'Visão geral',agenda:'Agenda',tarefas:'Meu Radar',projetos:'Projetos',reunioes:'Reuniões',notas:'Caderno digital',metas:'Metas',financeiro:'Financeiro',relatorios:'Relatórios',acompanhamento:'Acompanhamento do time',configuracoes:'Configurações pessoais',ikigai:'Ikigai — minha razão de ser'})[p];if(p==='notas'){renderNotebook();resizePad();restoreNotebookDrawing();}if(p==='ikigai')initIkigaiCanvas();if(p==='configuracoes')renderSettings();if(p==='agenda')renderPostits();if(p==='acompanhamento')renderTeam()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('#page-'+p).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#pageTitleWrap').classList.toggle('radar-active',p==='tarefas');$('#pageTitle').textContent=({inicio:'Visão geral',agenda:'Agenda',tarefas:'Meu Radar',projetos:'Projetos',reunioes:'Reuniões',notas:'Caderno digital',metas:'Metas',financeiro:'Financeiro',relatorios:'Relatórios',meutime:'Meu Time',acompanhamento:'Acompanhamento do time',configuracoes:'Configurações pessoais',ikigai:'Ikigai — minha razão de ser'})[p];if(p==='notas'){renderNotebook();resizePad();restoreNotebookDrawing();}if(p==='ikigai')initIkigaiCanvas();if(p==='configuracoes')renderSettings();if(p==='agenda')renderPostits();if(p==='acompanhamento')renderTeam();if(p==='meutime')renderDevelopmentTeam()}
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
 $('#today').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'full'}).format(new Date());
 $('#weeklyFocus').value=db.weeklyFocus||'';$('#weeklyFocus').addEventListener('input',()=>{db.weeklyFocus=$('#weeklyFocus').value;localStorage.setItem(KEY,JSON.stringify(db))});
@@ -324,6 +353,65 @@ function generateTeamMonth(){const key=selectedTeamMonth();let page=db.teamMonth
 function toggleTeamCheck(monthKey,memberId,indicator,checked){const page=db.teamMonths.find(x=>x.month===monthKey),member=page?.members.find(x=>x.id===memberId);if(!member)return;if(!member.checks)member.checks={};member.checks[indicator]=checked;localStorage.setItem(KEY,JSON.stringify(db));const count=page.members.reduce((n,m)=>n+TEAM_INDICATORS.filter(([k])=>m.checks?.[k]).length,0),total=page.members.length*TEAM_INDICATORS.length,el=$('#teamMonthProgress');if(el)el.textContent=count+' de '+total+' indicadores concluídos'}
 function toggleTeamStars(monthKey,memberId,value){const page=db.teamMonths.find(x=>x.month===monthKey),member=page?.members.find(x=>x.id===memberId);if(!member)return;const current=Number(member.stars)||0;member.stars=current===value?0:value;localStorage.setItem(KEY,JSON.stringify(db));const card=document.querySelector('[data-team-member="'+memberId+'"]');if(card)card.querySelectorAll('.team-star').forEach((button,index)=>{const active=index<member.stars;button.classList.toggle('active',active);button.textContent=active?'★':'☆';button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',(index+1)+' de 3 estrelas'+(active?' selecionada':''));});}
 function renderTeamMonth(){const key=selectedTeamMonth(),page=db.teamMonths.find(x=>x.month===key);$('#teamMonthTitle').textContent='Acompanhamento · '+teamMonthLabel(key);$('#teamMonthStatus').textContent=page?'Página gerada':'Não gerada';const host=$('#teamMonthContent');if(!host)return;if(!page){host.innerHTML='<div class="empty">Esta página mensal ainda não foi gerada. O cadastro de integrantes permanece disponível acima.</div>';return}const members=page.members||[],total=members.length*TEAM_INDICATORS.length,done=members.reduce((n,m)=>n+TEAM_INDICATORS.filter(([k])=>m.checks?.[k]).length,0);host.innerHTML='<div class="team-month-meta"><span>'+members.length+' integrante(s)</span><span id="teamMonthProgress">'+done+' de '+total+' indicadores concluídos</span></div><div class="team-member-grid">'+members.map(m=>'<article class="team-member-card" data-team-member="'+m.id+'"><div class="team-member-head"><div class="team-avatar large">'+(m.photo?'<img src="'+m.photo+'" alt="">':'<span>'+esc((m.name||'?').slice(0,1).toUpperCase())+'</span>')+'</div><div class="team-member-identity"><b>'+esc(m.name)+'</b><small>'+esc(m.role||'')+'</small></div><div class="team-member-stars" role="group" aria-label="Reconhecimento por destaque fora do comum">'+[1,2,3].map(n=>'<button type="button" class="team-star '+(n<=(Number(m.stars)||0)?'active':'')+'" aria-label="'+n+' de 3 estrelas" aria-pressed="'+(n<=(Number(m.stars)||0))+'" title="'+n+' de 3 estrelas — destaque extraordinário" onclick="toggleTeamStars(\''+key+'\',\''+m.id+'\','+n+')">'+(n<=(Number(m.stars)||0)?'★':'☆')+'</button>').join('')+'</div></div><div class="team-indicators">'+TEAM_INDICATORS.map(([k,label])=>'<label class="team-indicator"><input type="checkbox" '+(m.checks?.[k]?'checked':'')+' onchange="toggleTeamCheck(\''+key+'\',\''+m.id+'\',\''+k+'\',this.checked)"><span>'+label+'</span></label>').join('')+'</div></article>').join('')+'</div>'}
+
+
+// Meu Time — módulo anual convertido para a estrutura nativa do Planner.
+const DEVTEAM_MONTHS=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+const DEVTEAM_STATUS=[['green','Atendeu'],['red','Não atendeu'],['yellow','Atendeu parcial'],['blue','Férias'],['purple','Restrito'],['empty','Sem registro']];
+const DEVTEAM_DEFAULT_CATEGORIES=[
+ {name:'Programa Inovalcoa',target:'1 mensal'},{name:'Programa Atitude',target:'1 mensal'},
+ {name:'Faltas sem justificativa',target:'0 mensal'},{name:'Ferramentas de HS',target:'1 pare/sem · 1 NP/sem'},
+ {name:'Treinamento mandatório',target:'2 meses'},{name:'Exame periódico',target:'Na data anual'},
+ {name:'Métrica PWC',target:'Mensal 90%'},{name:'Laudos',target:'Conforme validade'},
+ {name:'Ocorrência de HS',target:'0 ocorrência'}
+];
+if(!db.devTeam||typeof db.devTeam!=='object')db.devTeam={year:2027,categories:DEVTEAM_DEFAULT_CATEGORIES.map(x=>({...x})),employees:[]};
+if(!Array.isArray(db.devTeam.categories))db.devTeam.categories=DEVTEAM_DEFAULT_CATEGORIES.map(x=>({...x}));
+if(!Array.isArray(db.devTeam.employees))db.devTeam.employees=[];
+db.devTeam.year=Number(db.devTeam.year)||2027;
+function devTeamSave(){try{localStorage.setItem(KEY,JSON.stringify(db));const el=$('#devTeamSaved');if(el)el.textContent='Salvo automaticamente'}catch(e){alert('Não foi possível salvar. Exporte um backup e reduza o tamanho das fotos.');}}
+function devTeamStatus(emp,ci,mi){return (emp.data||{})[ci+'_'+mi]||'empty'}
+function renderDevelopmentTeam(){
+ const state=db.devTeam;if(!$('#devTeamMatrix'))return;
+ $('#devTeamYear').textContent=state.year;
+ const q=($('#devTeamSearch')?.value||'').toLocaleLowerCase('pt-BR');
+ const people=state.employees.map((e,i)=>({...e,index:i})).filter(e=>(e.name||'').toLocaleLowerCase('pt-BR').includes(q));
+ const counts={green:0,red:0,yellow:0,blue:0,purple:0,empty:0};
+ state.employees.forEach(e=>state.categories.forEach((c,ci)=>DEVTEAM_MONTHS.forEach((m,mi)=>{const k=devTeamStatus(e,ci,mi);counts[counts[k]===undefined?'empty':k]++})));
+ const total=state.employees.length*state.categories.length*12,filled=total-counts.empty,attendance=filled?Math.round((counts.green+counts.yellow)/filled*100):0;
+ $('#devTeamKpis').innerHTML=[['Funcionários',state.employees.length],['Indicadores',state.categories.length],['Registros',filled+' / '+total],['Atendimento',filled?attendance+'%':'—']].map(x=>'<div class="devteam-kpi"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('');
+ let html='<thead><tr><th>FUNCIONÁRIO</th>'+state.categories.map(c=>'<th>'+esc(c.name)+'<span class="devteam-target">'+esc(c.target||'')+'</span></th>').join('')+'</tr></thead><tbody>';
+ if(!people.length)html+='<tr><td colspan="'+(state.categories.length+1)+'" class="devteam-empty">Nenhum funcionário cadastrado. Use “Adicionar funcionário” para começar.</td></tr>';
+ people.forEach(emp=>{
+  const avatar=emp.photo?'<img class="devteam-avatar" src="'+emp.photo+'" alt="Foto de '+esc(emp.name)+'">':'<div class="devteam-avatar">'+esc((emp.name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase())+'</div>';
+  html+='<tr><th><div class="devteam-employee">'+avatar+'<div class="devteam-employee-name"><input aria-label="Nome do funcionário" value="'+esc(emp.name)+'" onchange="devTeamRename('+emp.index+',this.value)"><small>'+esc(emp.role||'')+'</small><div class="devteam-row-actions"><label class="devteam-add-photo">Foto<input type="file" accept="image/*" hidden onchange="devTeamPhoto('+emp.index+',this)"></label><button class="danger" type="button" onclick="devTeamRemoveEmployee('+emp.index+')">Remover</button></div></div></div></th>';
+  state.categories.forEach((c,ci)=>{html+='<td><div class="devteam-months">'+DEVTEAM_MONTHS.map((m,mi)=>{const st=devTeamStatus(emp,ci,mi);return '<button type="button" class="devteam-month status-'+st+'" title="'+m+' — '+DEVTEAM_STATUS.find(x=>x[0]===st)[1]+'" aria-label="'+esc(c.name)+' '+m+': '+DEVTEAM_STATUS.find(x=>x[0]===st)[1]+'" onclick="devTeamCycle('+emp.index+','+ci+','+mi+')">'+m+'</button>'}).join('')+'</div></td>'});
+  html+='</tr>';
+ });
+ $('#devTeamMatrix').innerHTML=html+'</tbody>';
+}
+function devTeamAddEmployee(){const name=prompt('Nome completo do funcionário:');if(name===null)return;if(!name.trim()){alert('Informe o nome.');return}const role=prompt('Função / área (opcional):','');if(role===null)return;db.devTeam.employees.push({id:uid(),name:name.trim(),role:role.trim(),photo:'',data:{}});devTeamSave();renderDevelopmentTeam()}
+function devTeamRename(i,value){if(!db.devTeam.employees[i])return;db.devTeam.employees[i].name=value.trim()||'Funcionário';devTeamSave();renderDevelopmentTeam()}
+function devTeamRemoveEmployee(i){const e=db.devTeam.employees[i];if(!e)return;if(!confirm('Remover '+e.name+' e todos os registros deste funcionário?'))return;db.devTeam.employees.splice(i,1);devTeamSave();renderDevelopmentTeam()}
+function devTeamAddCategory(){const name=prompt('Nome do novo indicador:');if(name===null)return;if(!name.trim())return;const target=prompt('Meta / frequência (opcional):','');if(target===null)return;db.devTeam.categories.push({name:name.trim(),target:target.trim()});devTeamSave();renderDevelopmentTeam()}
+function devTeamCycle(ei,ci,mi){const e=db.devTeam.employees[ei];if(!e)return;if(!e.data)e.data={};const current=devTeamStatus(e,ci,mi),idx=DEVTEAM_STATUS.findIndex(x=>x[0]===current);e.data[ci+'_'+mi]=DEVTEAM_STATUS[(idx+1)%DEVTEAM_STATUS.length][0];devTeamSave();renderDevelopmentTeam()}
+function devTeamPhoto(i,input){const f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Selecione uma imagem válida.');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),max=240,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);db.devTeam.employees[i].photo=c.toDataURL('image/jpeg',.78);devTeamSave();renderDevelopmentTeam()};img.onerror=()=>alert('Não foi possível abrir a foto.');img.src=reader.result};reader.onerror=()=>alert('Falha ao ler a foto.');reader.readAsDataURL(f)}
+function devTeamConfigureYear(){const y=prompt('Ano de acompanhamento:',String(db.devTeam.year));if(y===null)return;const n=Number(y);if(!Number.isInteger(n)||n<2000||n>2100){alert('Informe um ano válido entre 2000 e 2100.');return}db.devTeam.year=n;devTeamSave();renderDevelopmentTeam()}
+function devTeamExport(){const blob=new Blob([JSON.stringify(db.devTeam,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='meu-time-'+db.devTeam.year+'-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function devTeamImport(e){const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.employees)||!Array.isArray(x.categories))throw 0;if(!confirm('Substituir os dados do Meu Time pelo arquivo selecionado?'))return;db.devTeam={year:Number(x.year)||2027,categories:x.categories.map(c=>({name:String(c.name||'Indicador'),target:String(c.target||'')})),employees:x.employees.map(m=>({id:m.id||uid(),name:String(m.name||'Funcionário'),role:String(m.role||''),photo:typeof m.photo==='string'?m.photo:'',data:m.data&&typeof m.data==='object'?m.data:{}}))};devTeamSave();renderDevelopmentTeam()}catch(err){alert('Arquivo inválido ou incompatível.')}e.target.value=''};reader.readAsText(f)}
+function devTeamPoster(){
+ const s=db.devTeam;if(!s.employees.length||!s.categories.length){alert('Cadastre funcionários e indicadores antes de gerar a imagem.');return}
+ const margin=30,left=220,catW=170,rowH=105,head=155,width=Math.min(9000,Math.max(1200,margin*2+left+s.categories.length*catW)),height=Math.min(9000,margin*2+head+58+s.employees.length*rowH+55);
+ if(width*height>50000000){alert('Muitos dados para uma única imagem.');return}
+ const c=document.createElement('canvas');c.width=width;c.height=height;const x=c.getContext('2d');if(!x)return;x.fillStyle='#f4f7f6';x.fillRect(0,0,width,height);x.fillStyle='#fff';x.fillRect(margin,margin,width-2*margin,height-2*margin);x.fillStyle='#176b60';x.fillRect(margin,margin,width-2*margin,8);x.fillStyle='#263b37';x.font='bold 30px Arial';x.fillText('MEU TIME · PLANO DE DESENVOLVIMENTO',margin+20,margin+52);x.font='16px Arial';x.fillText('VISÃO GERAL GERENCIAL · '+s.year,margin+20,margin+82);
+ const filled=s.employees.reduce((n,e)=>n+s.categories.reduce((a,c,ci)=>a+DEVTEAM_MONTHS.filter((m,mi)=>devTeamStatus(e,ci,mi)!=='empty').length,0),0),total=s.employees.length*s.categories.length*12;
+ x.fillStyle='#e7f1ee';x.fillRect(margin+20,margin+100,Math.min(440,width-2*margin-40),42);x.fillStyle='#176b60';x.font='bold 17px Arial';x.fillText('Funcionários: '+s.employees.length+'   Indicadores: '+s.categories.length+'   Registros: '+filled+'/'+total,margin+32,margin+127);
+ const ty=margin+head;x.fillStyle='#eaf3f0';x.fillRect(margin,ty,width-2*margin,58);x.fillStyle='#263b37';x.font='bold 12px Arial';x.fillText('FUNCIONÁRIO',margin+12,ty+34);
+ s.categories.forEach((cat,ci)=>{x.fillText(String(cat.name).slice(0,24),margin+left+ci*catW+5,ty+27);x.font='10px Arial';x.fillStyle='#647276';x.fillText(String(cat.target||'').slice(0,22),margin+left+ci*catW+5,ty+45);x.font='bold 12px Arial';x.fillStyle='#263b37'});
+ const colors={green:'#08b45a',red:'#ef1010',yellow:'#fff000',blue:'#08afe0',purple:'#7434a1',empty:'#f8d8e4'};
+ s.employees.forEach((e,ei)=>{const y=ty+58+ei*rowH;x.fillStyle=ei%2?'#fbfcfc':'#fff';x.fillRect(margin,y,width-2*margin,rowH);x.fillStyle='#263b37';x.font='bold 13px Arial';x.fillText(String(e.name).slice(0,25),margin+12,y+26);x.font='10px Arial';x.fillStyle='#647276';x.fillText(String(e.role||'').slice(0,28),margin+12,y+44);s.categories.forEach((cat,ci)=>DEVTEAM_MONTHS.forEach((m,mi)=>{const cw=(catW-12)/4,bx=margin+left+ci*catW+6+(mi%4)*cw,by=y+7+Math.floor(mi/4)*30,st=devTeamStatus(e,ci,mi);x.fillStyle=colors[st]||colors.empty;x.fillRect(bx,by,cw-2,27);x.strokeStyle='#263b37';x.strokeRect(bx,by,cw-2,27);x.fillStyle=st==='red'||st==='purple'?'#fff':'#17201e';x.font='10px Arial';x.textAlign='center';x.fillText(DEVTEAM_MONTHS[mi],bx+(cw-2)/2,by+17);x.textAlign='left'}))});
+ c.toBlob(blob=>{if(!blob){alert('Não foi possível gerar a imagem.');return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='meu-time-gerencial-'+s.year+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png');
+}
 
 function renderMeetingsTimeline(){
  const host=$('#meetingsTimeline');if(!host)return;
