@@ -447,7 +447,7 @@ function devTeamCropPointerUp(){devTeamCropDrag=null}
 function devTeamResetPhotoCrop(){devTeamCropOffset={x:0,y:0};$('#devTeamPhotoZoom').value=1;devTeamDrawPhotoCrop()}
 function devTeamSavePhotoCrop(){
  if(!devTeamCropImage||!db.devTeam.employees[devTeamCropIndex])return;
- const size=512,g=devTeamCropGeometry(size),c=document.createElement('canvas');c.width=c.height=size;
+ const size=512,c=document.createElement('canvas');c.width=c.height=size;
  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,size,size);
  // Recalcula o enquadramento na resolução final, mantendo o mesmo zoom e deslocamento proporcional.
  const ratio=size/320,zoom=Number($('#devTeamPhotoZoom').value||1),scale=Math.max(size/devTeamCropImage.width,size/devTeamCropImage.height)*zoom;
@@ -457,6 +457,14 @@ function devTeamSavePhotoCrop(){
  catch(err){alert('Não foi possível salvar a foto. Tente uma imagem menor.')}
 }
 
+const devTeamCropCanvas=$('#devTeamPhotoCrop');
+if(devTeamCropCanvas&&!devTeamCropCanvas.dataset.cropHandler){
+ devTeamCropCanvas.dataset.cropHandler='1';
+ devTeamCropCanvas.addEventListener('pointerdown',devTeamCropPointerDown);
+ devTeamCropCanvas.addEventListener('pointermove',devTeamCropPointerMove);
+ devTeamCropCanvas.addEventListener('pointerup',devTeamCropPointerUp);
+ devTeamCropCanvas.addEventListener('pointercancel',devTeamCropPointerUp);
+}
 function devTeamConfigureYear(){const y=prompt('Ano de acompanhamento:',String(db.devTeam.year));if(y===null)return;const n=Number(y);if(!Number.isInteger(n)||n<2000||n>2100){alert('Informe um ano válido entre 2000 e 2100.');return}db.devTeam.year=n;devTeamSave();renderDevelopmentTeam()}
 function devTeamExport(){const blob=new Blob([JSON.stringify(db.devTeam,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='meu-time-'+db.devTeam.year+'-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function devTeamImport(e){const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.employees)||!Array.isArray(x.categories))throw 0;if(!confirm('Substituir os dados do Meu Time pelo arquivo selecionado?'))return;db.devTeam={year:Number(x.year)||2027,categories:x.categories.map(c=>({name:String(c.name||'Indicador'),target:String(c.target||'')})),employees:x.employees.map(m=>({id:m.id||uid(),name:String(m.name||'Funcionário'),role:String(m.role||''),photo:typeof m.photo==='string'?m.photo:'',data:m.data&&typeof m.data==='object'?m.data:{}}))};devTeamSave();renderDevelopmentTeam()}catch(err){alert('Arquivo inválido ou incompatível.')}e.target.value=''};reader.readAsText(f)}
