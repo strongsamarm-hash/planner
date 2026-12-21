@@ -120,7 +120,14 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
 .devteam-swatch{flex:none}.devteam-target{display:block;color:var(--muted);font-size:10px;margin-top:4px}.devteam-row-actions{display:flex;gap:4px;margin-top:4px}.devteam-row-actions button{font-size:10px;padding:4px 6px}.devteam-add-photo{font-size:10px;color:var(--accent);cursor:pointer}.devteam-empty{padding:22px;text-align:center;color:var(--muted)}
 @media(max-width:700px){.devteam-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.devteam-table{min-width:1180px}.devteam-table thead th:first-child,.devteam-table tbody th{min-width:180px}}
 </style>
-</head>
+<style id="devteam-photo-crop-v1">
+.devteam-photo-modal{position:fixed;inset:0;z-index:100;background:#17211fcf;display:none;place-items:center;padding:16px}.devteam-photo-modal.open{display:grid}
+.devteam-photo-panel{width:min(460px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:20px;box-shadow:0 24px 70px #0005}
+.devteam-photo-preview-wrap{width:min(320px,78vw);aspect-ratio:1;margin:18px auto 14px;border-radius:50%;overflow:hidden;background:#eef3f1;box-shadow:0 0 0 1px #dce7e3;touch-action:none}
+#devTeamPhotoCrop{display:block;width:100%;height:100%;border:0;border-radius:50%;touch-action:none;cursor:grab}
+#devTeamPhotoCrop:active{cursor:grabbing}.devteam-photo-zoom{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700}.devteam-photo-zoom input{flex:1;accent-color:var(--accent);padding:0}
+@media(max-width:480px){.devteam-photo-panel{padding:15px}.devteam-photo-panel .profile-actions{justify-content:stretch}.devteam-photo-panel .profile-actions button{flex:1}}
+</style></head>
 <body>
 <div class="app">
 <aside>
@@ -271,6 +278,15 @@ body[data-theme="grafite"]{--ink:#24272c;--muted:#747b84;--line:#e1e4e8;--accent
  <footer>PLANNER DIGITAL 2027 · Seus dados ficam armazenados neste dispositivo.</footer>
 </main></div>
 <div class="profile-dialog" id="profileDialog" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><div class="profile-panel"><h2 id="profileTitle">Foto de perfil</h2><p class="smallmuted">Escolha uma foto e ajuste o zoom antes de salvar.</p><div class="profile-preview"><img id="profilePreview" alt="Prévia da foto" hidden><span id="profilePlaceholder">Sua foto aparecerá aqui</span></div><label class="field-label" for="profileZoom">Redimensionar / zoom</label><input id="profileZoom" type="range" min="1" max="2.5" step="0.05" value="1" oninput="updateProfilePreview()"><div class="profile-actions"><button class="danger" type="button" onclick="removeProfilePhoto()">Remover foto</button><button class="secondary" type="button" onclick="closeProfileDialog()">Cancelar</button><button class="primary" type="button" onclick="saveProfilePhoto()">Salvar foto</button></div></div></div>
+<div class="devteam-photo-modal" id="devTeamPhotoModal" role="dialog" aria-modal="true" aria-labelledby="devTeamPhotoTitle">
+ <div class="devteam-photo-panel">
+  <div class="sectionhead"><div><h2 id="devTeamPhotoTitle">Ajustar foto do funcionário</h2><div class="smallmuted">Arraste a imagem para posicionar e ajuste o zoom.</div></div><button class="secondary" type="button" onclick="devTeamClosePhotoCrop()" aria-label="Fechar">✕</button></div>
+  <div class="devteam-photo-preview-wrap"><canvas id="devTeamPhotoCrop" width="640" height="640" aria-label="Prévia circular da foto; arraste para ajustar"></canvas></div>
+  <label class="devteam-photo-zoom">Zoom <input id="devTeamPhotoZoom" type="range" min="1" max="3" step="0.05" value="1" oninput="devTeamCropZoomChanged()"></label>
+  <div class="smallmuted">Dica: use um movimento com o dedo ou a S Pen para centralizar o rosto.</div>
+  <div class="profile-actions"><button class="secondary" type="button" onclick="devTeamResetPhotoCrop()">Centralizar</button><button class="secondary" type="button" onclick="devTeamClosePhotoCrop()">Cancelar</button><button class="primary" type="button" onclick="devTeamSavePhotoCrop()">Salvar foto</button></div>
+ </div>
+</div>
 <script>
 const KEY='planner2027-v1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"events":[],"tasks":[],"projects":[],"meetings":[],"notes":[],"goals":[],"finance":[],"weeklyFocus":""}');
@@ -409,7 +425,46 @@ function devTeamRename(i,value){if(!db.devTeam.employees[i])return;db.devTeam.em
 function devTeamRemoveEmployee(i){const e=db.devTeam.employees[i];if(!e)return;if(!confirm('Remover '+e.name+' e todos os registros deste funcionário?'))return;db.devTeam.employees.splice(i,1);devTeamSave();renderDevelopmentTeam()}
 function devTeamAddCategory(){const name=prompt('Nome do novo indicador:');if(name===null)return;if(!name.trim())return;const target=prompt('Meta / frequência (opcional):','');if(target===null)return;db.devTeam.categories.push({name:name.trim(),target:target.trim()});devTeamSave();renderDevelopmentTeam()}
 function devTeamCycle(ei,ci,mi){const e=db.devTeam.employees[ei];if(!e)return;if(!e.data)e.data={};const current=devTeamStatus(e,ci,mi),idx=DEVTEAM_STATUS.findIndex(x=>x[0]===current);e.data[ci+'_'+mi]=DEVTEAM_STATUS[(idx+1)%DEVTEAM_STATUS.length][0];devTeamSave();renderDevelopmentTeam()}
-function devTeamPhoto(i,input){const f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Selecione uma imagem válida.');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),max=240,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);db.devTeam.employees[i].photo=c.toDataURL('image/jpeg',.78);devTeamSave();renderDevelopmentTeam()};img.onerror=()=>alert('Não foi possível abrir a foto.');img.src=reader.result};reader.onerror=()=>alert('Falha ao ler a foto.');reader.readAsDataURL(f)}
+let devTeamCropImage=null,devTeamCropIndex=-1,devTeamCropUrl=null,devTeamCropOffset={x:0,y:0},devTeamCropDrag=null;
+function devTeamPhoto(i,input){
+ const f=input.files&&input.files[0];input.value='';if(!f)return;
+ if(!f.type.startsWith('image/')){alert('Selecione uma imagem válida.');return}
+ if(f.size>20*1024*1024){alert('A foto deve ter até 20 MB.');return}
+ if(devTeamCropUrl)URL.revokeObjectURL(devTeamCropUrl);
+ devTeamCropUrl=URL.createObjectURL(f);const img=new Image();
+ img.onload=()=>{devTeamCropImage=img;devTeamCropIndex=i;devTeamCropOffset={x:0,y:0};$('#devTeamPhotoZoom').value=1;$('#devTeamPhotoModal').classList.add('open');devTeamDrawPhotoCrop()};
+ img.onerror=()=>{alert('Não foi possível abrir a foto.');devTeamReleaseCrop()};
+ img.src=devTeamCropUrl;
+}
+function devTeamReleaseCrop(){if(devTeamCropUrl){URL.revokeObjectURL(devTeamCropUrl);devTeamCropUrl=null}devTeamCropImage=null;devTeamCropIndex=-1;devTeamCropDrag=null}
+function devTeamClosePhotoCrop(){const modal=$('#devTeamPhotoModal');if(modal)modal.classList.remove('open');devTeamReleaseCrop()}
+function devTeamCropGeometry(size){const img=devTeamCropImage;if(!img)return null;const zoom=Number($('#devTeamPhotoZoom')?.value||1),scale=Math.max(size/img.width,size/img.height)*zoom,w=img.width*scale,h=img.height*scale;const maxX=Math.max(0,(w-size)/2),maxY=Math.max(0,(h-size)/2);devTeamCropOffset.x=Math.min(maxX,Math.max(-maxX,devTeamCropOffset.x));devTeamCropOffset.y=Math.min(maxY,Math.max(-maxY,devTeamCropOffset.y));return{scale,w,h,x:(size-w)/2+devTeamCropOffset.x,y:(size-h)/2+devTeamCropOffset.y}}
+function devTeamDrawPhotoCrop(){const canvas=$('#devTeamPhotoCrop');if(!canvas||!devTeamCropImage)return;const size=320,ctx=canvas.getContext('2d'),g=devTeamCropGeometry(size);canvas.width=640;canvas.height=640;ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,size,size);ctx.fillStyle='#eef3f1';ctx.fillRect(0,0,size,size);ctx.save();ctx.beginPath();ctx.arc(size/2,size/2,size/2-2,0,Math.PI*2);ctx.clip();ctx.drawImage(devTeamCropImage,g.x,g.y,g.w,g.h);ctx.restore();ctx.beginPath();ctx.arc(size/2,size/2,size/2-2,0,Math.PI*2);ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.stroke()}
+function devTeamCropZoomChanged(){devTeamDrawPhotoCrop()}
+function devTeamCropPointerDown(e){if(!devTeamCropImage)return;const c=e.currentTarget,r=c.getBoundingClientRect();devTeamCropDrag={x:e.clientX,y:e.clientY,ox:devTeamCropOffset.x,oy:devTeamCropOffset.y,scale:320/r.width};c.setPointerCapture(e.pointerId)}
+function devTeamCropPointerMove(e){if(!devTeamCropDrag)return;const r=e.currentTarget.getBoundingClientRect(),k=devTeamCropDrag.scale;devTeamCropOffset.x=devTeamCropDrag.ox+(e.clientX-devTeamCropDrag.x)*k;devTeamCropOffset.y=devTeamCropDrag.oy+(e.clientY-devTeamCropDrag.y)*k;devTeamDrawPhotoCrop()}
+function devTeamCropPointerUp(){devTeamCropDrag=null}
+function devTeamResetPhotoCrop(){devTeamCropOffset={x:0,y:0};$('#devTeamPhotoZoom').value=1;devTeamDrawPhotoCrop()}
+function devTeamSavePhotoCrop(){
+ if(!devTeamCropImage||!db.devTeam.employees[devTeamCropIndex])return;
+ const size=512,c=document.createElement('canvas');c.width=c.height=size;
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,size,size);
+ // Recalcula o enquadramento na resolução final, mantendo o mesmo zoom e deslocamento proporcional.
+ const ratio=size/320,zoom=Number($('#devTeamPhotoZoom').value||1),scale=Math.max(size/devTeamCropImage.width,size/devTeamCropImage.height)*zoom;
+ const w=devTeamCropImage.width*scale,h=devTeamCropImage.height*scale,ox=devTeamCropOffset.x*ratio,oy=devTeamCropOffset.y*ratio;
+ x.drawImage(devTeamCropImage,(size-w)/2+ox,(size-h)/2+oy,w,h);
+ try{db.devTeam.employees[devTeamCropIndex].photo=c.toDataURL('image/jpeg',.84);devTeamSave();devTeamClosePhotoCrop();renderDevelopmentTeam()}
+ catch(err){alert('Não foi possível salvar a foto. Tente uma imagem menor.')}
+}
+
+const devTeamCropCanvas=$('#devTeamPhotoCrop');
+if(devTeamCropCanvas&&!devTeamCropCanvas.dataset.cropHandler){
+ devTeamCropCanvas.dataset.cropHandler='1';
+ devTeamCropCanvas.addEventListener('pointerdown',devTeamCropPointerDown);
+ devTeamCropCanvas.addEventListener('pointermove',devTeamCropPointerMove);
+ devTeamCropCanvas.addEventListener('pointerup',devTeamCropPointerUp);
+ devTeamCropCanvas.addEventListener('pointercancel',devTeamCropPointerUp);
+}
 function devTeamConfigureYear(){const y=prompt('Ano de acompanhamento:',String(db.devTeam.year));if(y===null)return;const n=Number(y);if(!Number.isInteger(n)||n<2000||n>2100){alert('Informe um ano válido entre 2000 e 2100.');return}db.devTeam.year=n;devTeamSave();renderDevelopmentTeam()}
 function devTeamExport(){const blob=new Blob([JSON.stringify(db.devTeam,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='meu-time-'+db.devTeam.year+'-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 function devTeamImport(e){const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.employees)||!Array.isArray(x.categories))throw 0;if(!confirm('Substituir os dados do Meu Time pelo arquivo selecionado?'))return;db.devTeam={year:Number(x.year)||2027,categories:x.categories.map(c=>({name:String(c.name||'Indicador'),target:String(c.target||'')})),employees:x.employees.map(m=>({id:m.id||uid(),name:String(m.name||'Funcionário'),role:String(m.role||''),photo:typeof m.photo==='string'?m.photo:'',data:m.data&&typeof m.data==='object'?m.data:{}}))};devTeamSave();renderDevelopmentTeam()}catch(err){alert('Arquivo inválido ou incompatível.')}e.target.value=''};reader.readAsText(f)}
